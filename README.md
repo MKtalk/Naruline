@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://naruline.app/download/">Mac 앱 다운로드</a></strong>
-  · <a href="https://naruline.app/releases/">릴리스 노트</a>
+  <strong><a href="https://github.com/MKtalk/Naruline/releases/latest">Mac 앱 다운로드</a></strong>
+  · <a href="https://github.com/MKtalk/Naruline/releases">릴리스 노트</a>
   · <a href="https://naruline.app/help/">도움말 센터</a>
   · <a href="https://naruline.app/">공식 홈페이지</a>
-  · <a href="https://naruline.app/en/">English</a>
+  · <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 </p>
 
 > [!NOTE]
-> [공식 다운로드 페이지](https://naruline.app/download/)에서 최신 배포 버전, 최소 지원 macOS 버전, SHA-256 체크섬을 확인하고 [GitHub Releases](https://github.com/MKtalk/Naruline/releases)에 게시된 공식 DMG를 내려받으세요.
+> [최신 GitHub 릴리스](https://github.com/MKtalk/Naruline/releases/latest)에서 최신 배포 버전, 최소 지원 macOS 버전, SHA-256 체크섬을 확인하고 **Assets**에 게시된 공식 DMG(`Naruline-v*.dmg`)를 내려받으세요. *(자동 생성되는 `Source code` 압축 파일은 설치 파일이 아닙니다. 전체 버전 목록은 [GitHub Releases](https://github.com/MKtalk/Naruline/releases)에서 확인할 수 있습니다.)*
 
 ---
 
@@ -92,7 +92,7 @@ flowchart LR
 
 | 항목 | 지원 환경 | 비고 |
 | --- | --- | --- |
-| **Mac** | Apple Silicon Mac (M1 이상), **macOS 13 (Ventura) 이상** | 릴리스별 최소 macOS 버전은 [다운로드 페이지](https://naruline.app/download/) 확인 |
+| **Mac** | Apple Silicon Mac (M1 이상), **macOS 13 (Ventura) 이상** | 릴리스별 최소 macOS 버전은 [최신 GitHub 릴리스](https://github.com/MKtalk/Naruline/releases/latest) 확인 |
 | **스마트폰** | **Galaxy (Android)** 또는 **iPhone (iOS)** | 표준 Bluetooth 핸즈프리(HFP) 통화 지원 기기 |
 | **나루보드** | Classic Bluetooth 지원 **ESP32-WROOM-32** 계열 개발보드 | 시중 전자부품몰·오픈마켓에서 직접 구매 (BYOD, 약 6,000~15,000원) |
 | **USB 케이블** | 보드 단자에 맞는 **데이터 전송용** USB 케이블 | 충전 전용 케이블 불가; 인식 불안정 시 허브 제외하고 Mac 직접 연결 권장 |
@@ -114,7 +114,7 @@ flowchart LR
 ## 설치부터 첫 통화까지
 
 ### 1. Mac 앱 다운로드 및 설치
-1. [공식 다운로드 페이지](https://naruline.app/download/)에서 최신 버전, 최소 지원 macOS 버전, SHA-256 체크섬을 확인하고 공식 DMG를 내려받습니다.
+1. [최신 GitHub 릴리스](https://github.com/MKtalk/Naruline/releases/latest)에서 최신 버전, 최소 지원 macOS 버전, SHA-256 체크섬을 확인하고 **Assets**의 공식 DMG를 내려받습니다.
 2. 다운로드한 DMG를 열고 **Naruline** 앱을 **응용 프로그램** 폴더로 옮긴 뒤 실행합니다. *(DMG 안에서 바로 실행하지 마세요.)*
 
 ### 2. 나루보드에 펌웨어 설치
@@ -141,7 +141,7 @@ flowchart LR
 
 ### 5. 자동 녹음 설정 (선택 사항)
 1. 녹음 기능을 켜기 전에 상대방에게 알리고 동의를 확인하세요.
-2. **설정**(`⌘,`) → **일반** → **통화 녹음**에서 **폴더 선택…**을 눌러 녹음 파일을 저장할 Mac 로컬 폴더를 선택합니다. *(로컬 저장을 유지하려면 클라우드 동기화 대상이 아닌 폴더를 권장합니다.)*
+2. **설정**(`⌘,`) → **일반** → **통화 녹음**에서 **폴더 선택…** 버튼을 눌러 녹음 파일을 저장할 Mac 로컬 폴더를 선택합니다. *(로컬 저장을 유지하려면 클라우드 동기화 대상이 아닌 폴더를 권장합니다.)*
 3. 폴더를 선택하면 나타나는 **자동 녹음** 스위치를 켜고, 안내 창에서 내용을 확인한 뒤 **자동 녹음 켜기**를 누릅니다. *(변경한 설정은 다음 통화부터 적용됩니다.)*
 4. 통화 중 상단의 **녹음 중** 배지와 Dock의 `REC` 배지를 확인하고, 통화가 끝난 뒤 **최근 녹음 → Finder에서 보기**로 저장 결과를 확인합니다.
 
@@ -173,10 +173,10 @@ flowchart LR
 
 Mac 앱과 나루보드 펌웨어는 각각 별도 버전을 가지며, 서로 독립된 사용자 승인으로 업데이트됩니다. 진행 중인 통화와 녹음을 모두 마친 뒤 업데이트하세요.
 
-- **Mac 앱 업데이트**: 메뉴 막대의 **Naruline → 업데이트 확인…**을 눌러 안내를 따릅니다(Sparkle 2 사용, 무인 자동 설치 꺼짐, 통화·녹음·페어링·펌웨어 작업 중에는 재시작을 보류합니다). [공식 다운로드 페이지](https://naruline.app/download/)에서 최신 DMG를 내려받아 앱 종료 후 **응용 프로그램** 폴더에 덮어써 수동 업데이트할 수도 있습니다.
+- **Mac 앱 업데이트**: 메뉴 막대의 **Naruline → 업데이트 확인…** 메뉴를 눌러 안내를 따릅니다(Sparkle 2 사용, 무인 자동 설치 꺼짐, 통화·녹음·페어링·펌웨어 작업 중에는 재시작을 보류합니다). [최신 GitHub 릴리스](https://github.com/MKtalk/Naruline/releases/latest)에서 최신 DMG를 내려받아 앱 종료 후 **응용 프로그램** 폴더에 덮어써 수동 업데이트할 수도 있습니다.
 - **나루보드 펌웨어 업데이트**: 보드를 연결하고 **설정 → 나루보드**에서 **현재 버전**과 **앱에 포함된 버전**을 확인한 뒤 **펌웨어 업데이트**를 누릅니다.
 
-자세한 내용은 [앱과 펌웨어 업데이트 도움말](https://naruline.app/help/updates/) 및 [릴리스 노트](https://naruline.app/releases/)를 참고하세요.
+자세한 내용은 [GitHub Releases](https://github.com/MKtalk/Naruline/releases) 및 [앱과 펌웨어 업데이트 도움말](https://naruline.app/help/updates/)을 참고하세요.
 
 ---
 
@@ -210,7 +210,7 @@ Mac 앱과 나루보드 펌웨어는 각각 별도 버전을 가지며, 서로 �
 
 - **상대방이 내 목소리를 못 들을 때**: 앱의 **음소거** 상태를 확인하고, macOS **시스템 설정 → 개인정보 보호 및 보안 → 마이크**에서 Naruline 허용 여부와 **사운드 → 입력** 장치를 확인하세요.
 - **상대방 목소리가 안 들릴 때**: macOS **시스템 설정 → 사운드 → 출력** 장치와 음량을 확인하고, 스마트폰 통화 화면에서 오디오 출력이 나루보드로 되어 있는지 확인하세요.
-- **스피커 울림이 생길 때**: **설정 → 일반 → 통화 오디오**에서 **스피커 반향 제거 (AEC)**가 켜져 있는지 확인하세요. *(변경 사항은 다음 통화부터 적용)*
+- **스피커 울림이 생길 때**: **설정 → 일반 → 통화 오디오**에서 **스피커 반향 제거 (AEC)** 옵션이 켜져 있는지 확인하세요. *(변경 사항은 다음 통화부터 적용)*
 - **소리가 갑자기 멈췄을 때**: 앱 화면에 **오디오 다시 시도** 버튼이 보이면 눌러 복구하세요.
 
 자세히 보기: [통화 오디오 문제 해결](https://naruline.app/help/audio/#one-way)
@@ -250,7 +250,7 @@ Mac 앱과 나루보드 펌웨어는 각각 별도 버전을 가지며, 서로 �
 - **긴급전화 안내**: 통화 연결은 스마트폰과 통신망에 의존합니다. **112·119·911 등 각 지역 긴급전화는 반드시 스마트폰에서 직접 거세요.**
 - **통화 녹음 법령 준수**: 자동 녹음 기본값은 꺼짐입니다. 녹음을 켜기 전 이용자와 상대방에게 적용되는 통화 녹음 법령(대한민국 통신비밀보호법 및 각 국가·주의 1인·전원 동의 규정 등)과 소속 조직의 규칙을 확인하고 통화 당사자에게 필요한 고지를 하고 동의를 받으세요.
 
-자세한 기준은 [개인정보 처리방침](https://naruline.app/privacy/) ([English](https://naruline.app/en/privacy/))에서 확인할 수 있습니다.
+자세한 기준은 [개인정보 처리방침](https://naruline.app/privacy/)에서 확인할 수 있습니다.
 
 ---
 
@@ -258,7 +258,7 @@ Mac 앱과 나루보드 펌웨어는 각각 별도 버전을 가지며, 서로 �
 
 - **전 세계 개인용 무료 사용권 및 현지 법령 준수**: 기본 통화 제어와 2채널 Stereo WAV 로컬 녹음 기능은 **개인 이용자의 개인 용도**에 한해 **전 세계**에서 무료로 사용할 수 있습니다. 나루라인은 대한민국을 기준으로 제공되며, 거주지 및 통화 상대방 소재지의 관련 법령(통화 녹음·전파·수출 통제 등) 준수 책임은 이용자에게 있습니다.
 - **기업·기관·단체 및 개인 용도 외 이용**: 이용 전에 [support@naruline.app](mailto:support@naruline.app)으로 문의해 주세요.
-- **소프트웨어 라이선스 및 제3자 오픈소스**: 나루라인 앱과 자체 펌웨어 코드는 독점 소프트웨어입니다. 앱·펌웨어에 포함된 제3자 오픈소스 구성요소(Sparkle, `esptool`/`espefuse` GPL-3.0 대응 소스, ESP-IDF v6.1 등)의 저작권 고지와 대응 소스 다운로드는 [제3자 라이선스](https://naruline.app/licenses/) ([English](https://naruline.app/en/licenses/)) 및 앱 번들(`Contents/Resources/ThirdPartyLicenses/`)에서 확인할 수 있습니다.
+- **소프트웨어 라이선스 및 제3자 오픈소스**: 나루라인 앱과 자체 펌웨어 코드는 독점 소프트웨어입니다. 앱·펌웨어에 포함된 제3자 오픈소스 구성요소(Sparkle, `esptool`/`espefuse` GPL-3.0 대응 소스, ESP-IDF v6.1 등)의 저작권 고지와 대응 소스 다운로드는 [제3자 라이선스](https://naruline.app/licenses/) 및 앱 번들(`Contents/Resources/ThirdPartyLicenses/`)에서 확인할 수 있습니다.
 - **문의 및 문제 제보 시 함께 알려주세요**: macOS 버전, Naruline 앱 버전(**Naruline → Naruline에 관하여**), 나루보드 펌웨어 버전 및 보드 모델, 스마트폰 기종, 문제가 발생한 단계와 오류 문구를 함께 보내 주시면 빠르게 확인할 수 있습니다. *(화면 캡처 공유 시 전화번호·연락처·6자리 페어링 숫자를 가리고, 통화 녹음 파일은 첨부하지 마세요.)*
 
-[라이선스 및 이용약관](https://naruline.app/terms/) ([EN](https://naruline.app/en/terms/)) · [개인정보 처리방침](https://naruline.app/privacy/) ([EN](https://naruline.app/en/privacy/)) · [제3자 라이선스](https://naruline.app/licenses/) ([EN](https://naruline.app/en/licenses/)) · [문의하기 (support@naruline.app)](mailto:support@naruline.app)
+[공식 홈페이지](https://naruline.app/) · [라이선스 및 이용약관](https://naruline.app/terms/) · [개인정보 처리방침](https://naruline.app/privacy/) · [제3자 라이선스](https://naruline.app/licenses/) · [문의하기 (support@naruline.app)](mailto:support@naruline.app)
