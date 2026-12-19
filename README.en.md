@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Make and answer Android or iPhone calls right from your Mac—without picking up your phone.</strong><br>
   Connect an off-the-shelf <code>ESP32-WROOM-32</code> development board (Naruboard) over USB to talk through your Mac's microphone and speakers with no external servers,<br>
-  and optionally record calls locally on your Mac as 2-channel Stereo WAV files (the other person's voice on the left and yours on the right).
+  and optionally record calls locally on your Mac as 2-channel stereo files (M4A, ALAC, or WAV; the other person's voice on the left and yours on the right).
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ macOS does not natively act as a Bluetooth Hands-Free Profile (HFP) receiver for
 
 ```mermaid
 flowchart LR
-  Mac["Mac<br/>Naruline App · 100% Local<br/>Mic · Speakers · Opt-in WAV Recording"]
+  Mac["Mac<br/>Naruline App · 100% Local<br/>Mic · Speakers · Opt-in M4A/ALAC/WAV Recording"]
   Board["Naruboard<br/>ESP32-WROOM-32<br/>In-App Signed Firmware"]
   Phone["Smartphone<br/>Android (Galaxy) · iPhone<br/>Standard Bluetooth HFP · PBAP"]
 
@@ -61,29 +61,32 @@ flowchart LR
 ## Key Features
 
 ### Call Control and Caller ID
-- **Always-On 3×4 Dial Keypad**: Type or paste phone numbers directly on your Mac to place calls. Pasting automatically strips `tel:`, hyphens (`-`), spaces, and parentheses, and never auto-dials by accident.
-- **Caller Number and Contact Lookup**: Displays the caller's number and matching smartphone contact name during incoming and active calls. Uses single-number lookup (PBAP) for the active call without syncing your full address book.
+- **Always-On 3×4 Dial Keypad & Quick Dialing**: Type or paste phone numbers on your Mac, press `Return` to dial, or click external `tel:` links. Pasting and `tel:` links sanitize hyphens (`-`), spaces, and parentheses into the dial field and never auto-dial without confirmation.
+- **Caller Number, Contact Lookup & Call Timer**: Displays the caller's number and matching smartphone contact name during incoming and active calls, plus an elapsed call timer (`MM:SS` / `HH:MM:SS`) in the header and menu bar. Uses single-number lookup (PBAP) for the active call without syncing your full address book.
 - **In-Call Keypad (DTMF)**: Send `0–9`, `*`, and `#` tones for automated phone menus (IVR) using either the on-screen keypad or your Mac's physical keyboard.
 
 ### Mac Audio Devices and Speaker Echo Cancellation (AEC)
 - **Use Your Existing Mac Audio Setup**: Talk in real-time 8/16kHz (wideband mSBC / CVSD) duplex audio with your macOS default input and output devices—wired earphones, external condenser mics, USB audio interfaces, or built-in mic and speakers.
 - **Speaker Echo Cancellation (AEC)**: Enabled by default to reduce echo from the other person's voice returning into your microphone during speakerphone calls. Bluetooth headsets such as AirPods keep their built-in processing. *(Configurable in **Settings → General → Call Audio**; changes take effect on the next call.)*
-- **Instant Mute and Automatic Audio Recovery**: Mute your outgoing voice immediately from the app. If your audio device changes or microphone input stalls, Naruline attempts automatic recovery and provides a **Retry Audio** button when needed.
+- **Quick Audio Switcher & Microphone Level Meter**: Quickly switch macOS input and output devices from the in-app audio card and monitor input signal with a live microphone level meter. If your audio device changes or microphone input stalls, Naruline attempts automatic recovery and provides a **Retry Audio** button when needed.
+- **Instant Mute**: Mute your outgoing voice immediately from the app.
 
-### Background Mode (Dock & Menu Bar), Incoming Call Window Reveal, and Quit Protection
+### Background Mode (Dock & Menu Bar), Floating Incoming Banner, and Quit Protection
 - **Stay Ready Even When the Window Is Closed**: Closing the main window (`X` / `⌘W`) keeps Naruline running in the Dock and menu bar, preserving your USB link, active call, and recording. Clicking the Dock icon reopens the existing window without duplicates.
-- **Menu Bar Quick Controls and Dock Badges**: Check connection, incoming call, active call, recording, and firmware status at a glance via the menu bar icon and Dock badges (`REC`, `!`), and quickly run **Answer Call**, **End Call**, or **Mute** from the menu bar.
-- **Auto-Reveal on Incoming Calls**: When a call arrives while the window is closed or in the background, Naruline brings the main window to the front automatically. If macOS notifications are allowed, a companion alert is also shown without exposing the caller's number or contact name.
+- **Menu Bar Quick Controls and Dock Badges**: Check connection, incoming call, active call, recording, and firmware status at a glance via the menu bar icon and Dock badges (`REC`, `!`), and quickly run **Answer Call**, **End Call**, **Mute**, or **Start/Stop Call Recording** from the menu bar.
+- **Floating Incoming Banner, Notification Actions & Opt-In Shortcuts**: When a call arrives while the window is closed or in the background, Naruline shows a compact non-activating floating banner (caller info, Answer, Decline, Open Main Window) instead of forcing the full window forward. Local notifications omit caller numbers and contact names while adding Answer/Decline actions, and optional global shortcuts (`⌃⌥⌘A` Answer / `⌃⌥⌘D` Decline, off by default) can be enabled in **Settings → General**.
 - **Accidental Quit Protection and Call Preservation**: Pressing `⌘Q` during an active call, recording, or firmware flash shows a confirmation dialog. Disconnecting in the app or unplugging USB never forcefully drops an active call on your smartphone.
 
-### Local 2-Channel Stereo WAV Recording (Left/Right, Optional)
+### Local 2-Channel Stereo Recording (M4A · ALAC · WAV, Optional)
 - **Off by Default with Explicit Confirmation**: Auto-Recording is disabled by default. After choosing a local folder, every time you switch it on you must review the notice-and-consent prompt (reminding you to inform the other party and obtain consent) and click **Turn On Auto-Recording**. Changes take effect on the next call.
-- **Split-Channel Standard Stereo WAV (No Lock-in)**: Saves the other person's voice (RX) on the Left channel (L) and your voice sent from Naruboard to your phone (TX monitor) on the Right channel (R) in a standard 2-channel Stereo WAV file—open, use, or delete directly in Finder with no proprietary lock-in.
-- **Reliable Finalization and Crash Recovery**: Writes to an owner-only (`0600`) temporary file during the call and finalizes as `ContactName_PhoneNumber_Timestamp.wav` when the call ends. If the app quits unexpectedly, Naruline attempts automatic recovery on the next launch for recoverable temporary files; if saving fails, the ongoing call continues uninterrupted.
-- **Automatic Session List Cleanup**: Click **Reveal in Finder** on any card in **Recent Recordings** to locate the file. Quitting the app clears the on-screen recent list while keeping your WAV files in your recording folder.
+- **Current-Call Manual Recording**: Start or stop recording for the current call only via **Start Recording** / **Stop Recording** (or the menu bar) without changing your Auto-Recording preference. Each manual start shows a confirmation prompt, and incoming ringtone audio is excluded.
+- **Selectable Formats & Split Channels (No Lock-in)**: Saves the other person's voice (RX) on the Left channel (L) and your voice sent from Naruboard to your phone (TX monitor) on the Right channel (R). Choose **Standard M4A** (AAC-LC 64 kbps @ 16 kHz / 48 kbps @ 8 kHz, default, ~28 MB/hr at 16 kHz), **Compact M4A** (AAC-LC 32 kbps, ~14 MB/hr), **Lossless M4A (ALAC)** (~115 MB/hr), or **Lossless WAV (Raw PCM)** (~230 MB/hr)—open, use, or delete directly in Finder with no proprietary lock-in.
+- **Crash-Safe Conversion, WAV Fallback & Recovery**: Writes to an owner-only (`0600`) temporary WAV file (`pcm-<UUID>.wav`) during the call. For M4A/ALAC, Naruline transcodes in the background after the call ends to an owner-only (`0600`) temporary file (`transcode-<UUID>.m4a`), verifies it, publishes `ContactName_PhoneNumber_Timestamp.m4a`, and removes the temporary WAV (preserving the original WAV intact on conversion failure, low disk space, quit, or sleep). After an unexpected quit, the next launch attempts recovery of eligible temporary WAV files and cleans up leftover `transcode-*.m4a` files.
+- **Automatic Session List Cleanup**: Check format badges and conversion/WAV-fallback status in **Recent Recordings**, and click **Reveal in Finder** to locate files. Quitting the app clears the on-screen recent list while keeping your M4A/WAV files in your recording folder.
 
-### Secure Bluetooth Pairing, Built-In Firmware Flasher, and Bilingual UI
+### Secure Bluetooth Pairing, Opt-In Auto-Reconnect, Built-In Firmware Flasher, and Bilingual UI
 - **Mac-Initiated 1:1 Secure Pairing**: Naruboard stays non-discoverable during normal operation. It becomes discoverable under a unique name (`Naruboard-XXXX`) only for a limited window after you click **Settings → Naruboard → Pair New Smartphone**. Both Galaxy (Android) and iPhone require verifying the **6-digit code** on both screens and manually approving.
+- **Opt-In Auto-Reconnect Last Verified Naruboard**: Enable **Auto-Reconnect Last Verified Naruboard** (off by default) in **Settings → Naruboard** to make a single reconnect attempt on launch, wake, or USB replug only for the last verified compatible USB-UART port. Never retries infinitely or reconnects after manual disconnect or during firmware updates.
 - **In-App Signed Firmware Flashing and USB Device Filtering**: Verifies Ed25519 signatures before flashing or updating official firmware directly inside the app, and never locks BYOD boards with eFuse, Secure Boot, or Flash Encryption. Only compatible USB-UART bridges appear as candidates; smartphones and unsupported `ESP32-S2/S3/C3/C6` boards are blocked before flashing.
 - **Korean / English Bilingual UI**: Switch the display language immediately between `한국어` and `English` in **Settings → General → Language**.
 
@@ -142,9 +145,9 @@ For more details, see [What You Need](https://naruline.app/en/#buy) on the offic
 
 ### 5. Set Up Auto-Recording (Optional)
 1. Before turning on recording, inform the other party, confirm their consent, and check applicable call-recording laws.
-2. Open **Settings** (`⌘,`) → **General** → **Call Recording**, then click **Choose Folder…** to pick a local Mac folder for recordings. *(To keep files strictly local, choose a folder that is not synced to a cloud drive.)*
-3. Turn on the **Auto-Recording** switch that appears after selecting a folder, read the confirmation prompt, and click **Turn On Auto-Recording**. *(Changes take effect on the next call.)*
-4. During a call, check the **Recording** badge in the header and the `REC` badge on the Dock icon. After the call ends, click **Reveal in Finder** under **Recent Recordings** to verify the saved WAV file.
+2. Open **Settings** (`⌘,`) → **General** → **Call Recording**, click **Choose Folder…** to pick a local Mac folder for recordings, and pick your **Recording Format** (default: **Standard M4A**). *(To keep files strictly local, choose a folder that is not synced to a cloud drive.)*
+3. Turn on the **Auto-Recording** switch that appears after selecting a folder, read the confirmation prompt, and click **Turn On Auto-Recording**. *(Changes take effect on the next call. You can also record just the current call via **Start Recording**.)*
+4. During a call, check the **Recording** badge in the header and the `REC` badge on the Dock icon. After the call ends, click **Reveal in Finder** under **Recent Recordings** to verify the saved file (M4A, ALAC, WAV, or fallback WAV if conversion did not complete).
 
 <details>
 <summary><strong>Settings Preview (Settings → Naruboard / Settings → General)</strong></summary>
@@ -172,9 +175,9 @@ For additional details, see the [Setup Overview](https://naruline.app/en/#setup)
 
 ## App and Firmware Updates
 
-The Mac app and Naruboard firmware have separate versions and are updated independently only after your approval. Finish any active calls and recordings before updating.
+The Mac app and Naruboard firmware have separate versions and are updated independently only after your approval. Finish any active calls, recordings, and background recording conversions before updating.
 
-- **Mac App Updates**: Choose **Naruline → Check for Updates…** in the menu bar and follow the prompts (uses Sparkle 2; silent auto-install is disabled, and restarts are deferred during active calls, recording, pairing, or firmware flashing). You can also update manually by downloading the latest DMG from the [Latest GitHub Release](https://github.com/MKtalk/Naruline/releases/latest), quitting Naruline, and replacing the app in your **Applications** folder.
+- **Mac App Updates**: Choose **Naruline → Check for Updates…** in the menu bar and follow the prompts (uses Sparkle 2; silent auto-install is disabled, and restarts are deferred during active calls, recording, background conversion, pairing, or firmware flashing). You can also update manually by downloading the latest DMG from the [Latest GitHub Release](https://github.com/MKtalk/Naruline/releases/latest), quitting Naruline, and replacing the app in your **Applications** folder.
 - **Naruboard Firmware Updates**: Connect your board, open **Settings → Naruboard**, compare **Current Version** with **Bundled Version**, and click **Firmware Update** (then click **Update** in the confirmation dialog).
 
 For more details, see [GitHub Releases](https://github.com/MKtalk/Naruline/releases) and the [App & Firmware Updates Guide (Korean)](https://naruline.app/help/updates/).
@@ -221,9 +224,10 @@ Learn more: [Call Audio Troubleshooting (Korean)](https://naruline.app/help/audi
 <details>
 <summary><strong>Recording file is missing or only partially saved</strong></summary>
 
-1. Verify that **Auto-Recording** was enabled **before** the call began. Changes made during a call apply starting with the next call.
+1. Verify that **Auto-Recording** was enabled **before** the call began, or that you clicked **Start Recording** during the call. Settings changes apply starting with the next call.
 2. Check the folder path shown in **Settings → General → Call Recording → Recording Folder** in Finder. If you changed folders recently, check the previous folder as well.
-3. If folder write permissions or free disk space (at least 50MB recommended) are insufficient, choose a writable folder with enough space. Unplugging USB mid-call may result in a partial recording.
+3. If an M4A/ALAC conversion is still running, wait until it finishes. On conversion failure, quit, or sleep, the original `.wav` file is preserved as a fallback.
+4. If folder write permissions or free disk space (at least 50MB recommended) are insufficient, choose a writable folder with enough space. Unplugging USB mid-call may result in a partial recording.
 
 Learn more: [Recording Settings & Finding Files (Korean)](https://naruline.app/help/recording/#missing-file)
 
@@ -246,7 +250,7 @@ You can also check the [FAQ on the Official Website](https://naruline.app/en/#fa
 
 ## Privacy and Important Notices
 
-- **100% Local Processing**: No account sign-up is required. Naruline does not upload call audio, caller numbers, single-number contact lookups, or WAV recordings to any external server, and app diagnostic logs exclude phone numbers, contact names, DTMF digits, pairing codes, and audio.
+- **100% Local Processing**: No account sign-up is required. Naruline does not upload call audio, caller numbers, single-number contact lookups, or recorded files (M4A, ALAC, WAV) to any external server, and app diagnostic logs exclude phone numbers, contact names, DTMF digits, pairing codes, and audio.
 - **Limited Internet Usage**: The app only uses HTTPS when checking for updates (`appcast.xml`)—manually or when you opt in to automatic checks—and downloading app updates. Anonymous system profiling and silent auto-install are disabled.
 - **Emergency Calls**: Calling relies on your smartphone and mobile network. **Always place emergency calls (such as 911, 112, or 119) directly on your smartphone.**
 - **Call Recording Legal Compliance**: Auto-Recording is off by default. Before enabling recording, check all applicable call-recording laws for both you and the other party (including one-party and all-party consent laws) as well as organizational rules, provide all required notices, and obtain all required consents.
@@ -257,7 +261,7 @@ See the [Privacy Policy](https://naruline.app/en/privacy/) for full details.
 
 ## License, Scope of Use, and Support
 
-- **Worldwide Personal-Use Free License and Local Law Compliance**: Core call control and 2-channel Stereo WAV local recording are free **worldwide solely for individual personal use**. Naruline is developed and provided based on the standards of the Republic of Korea, and you are responsible for complying with all applicable laws of your place of residence and the other party's location (including call-recording, radio, telecommunications, and export control regulations).
+- **Worldwide Personal-Use Free License and Local Law Compliance**: Core call control and 2-channel stereo local recording (M4A, ALAC, and WAV) are free **worldwide solely for individual personal use**. Naruline is developed and provided based on the standards of the Republic of Korea, and you are responsible for complying with all applicable laws of your place of residence and the other party's location (including call-recording, radio, telecommunications, and export control regulations).
 - **Business, Organization, Institution, or Non-Personal Use**: Contact [support@naruline.app](mailto:support@naruline.app) before use.
 - **Software License and Third-Party Open Source**: The Naruline app and its firmware are proprietary software. Copyright notices and corresponding source downloads for third-party open-source components (such as Sparkle, `esptool`/`espefuse` GPL-3.0 corresponding source, and ESP-IDF v6.1) are available on the [Third-Party Licenses](https://naruline.app/en/licenses/) page and inside the app bundle (`Contents/Resources/ThirdPartyLicenses/`). *(In the event of any discrepancy between the Korean and English legal terms, the Korean version prevails.)*
 - **What to Include When Reporting an Issue**: Please share your macOS version, Naruline app version (**Naruline → About Naruline**), Naruboard firmware version and board model, smartphone model, the step where the issue occurred, and any error message. *(Blur or mask phone numbers, contact names, and 6-digit pairing codes in screenshots, and do not attach call recording files.)*
